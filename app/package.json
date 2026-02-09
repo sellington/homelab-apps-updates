@@ -1,0 +1,20 @@
+{
+    "name": "homelab-updates",
+    "version": "1.0.0",
+    "description": "Custom Docker update monitor and manager",
+    "main": "src/server.js",
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "nodemon src/server.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "dockerode": "^4.0.0",
+        "axios": "^1.6.2",
+        "socket.io": "^4.7.2",
+        "semver": "^7.5.4"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.2"
+    }
+}

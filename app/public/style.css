@@ -1,0 +1,250 @@
+:root {
+    --bg-color: #050505;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+
+    --status-green: #22c55e;
+    --status-blue: #3b82f6;
+    --status-orange: #f97316;
+    --status-yellow: #eab308;
+
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.background-glow {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+header {
+    padding: 1rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+h1 {
+    font-weight: 200;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    justify-self: center;
+    /* Center in the middle column */
+    grid-column: 2;
+}
+
+/* Ensure button stays right */
+header button {
+    justify-self: end;
+    grid-column: 3;
+}
+
+.pulse {
+    color: var(--status-green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+button:hover {
+    color: var(--text-main);
+    border-color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+main {
+    flex-grow: 1;
+    padding: 1rem;
+    padding-bottom: 15rem;
+    /* Significant padding to ensure bottom rows are visible even with glow */
+    display: grid;
+    /* 6 columns */
+    grid-template-columns: repeat(6, 1fr);
+    /* Auto rows */
+    grid-auto-rows: min-content;
+    gap: 1rem;
+}
+
+@media (max-width: 1400px) {
+    main {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1000px) {
+    main {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    transition: transform 0.2s ease, border-color 0.2s;
+    position: relative;
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    /* Clickable card */
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.icon-square {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+}
+
+.name {
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    color: var(--text-muted);
+}
+
+.version {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    font-family: monospace;
+}
+
+.status-bar {
+    width: 100%;
+    height: 18px;
+    /* Thicker for easier clicking */
+    background: #27272a;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: height 0.2s;
+    position: relative;
+}
+
+.status-bar:hover {
+    height: 22px;
+}
+
+.status-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 3px;
+    transition: background-color 0.3s, width 0.3s;
+}
+
+.status-fill.green {
+    background-color: var(--status-green);
+    box-shadow: 0 0 10px var(--status-green);
+}
+
+.status-fill.blue {
+    background-color: var(--status-blue);
+    box-shadow: 0 0 10px var(--status-blue);
+}
+
+.status-fill.orange {
+    background-color: var(--status-orange);
+    box-shadow: 0 0 10px var(--status-orange);
+}
+
+.status-fill.yellow {
+    background-color: var(--status-yellow);
+    box-shadow: 0 0 10px var(--status-yellow);
+    animation: stripe 1s linear infinite;
+}
+
+/* status tooltip or label */
+.status-label {
+    position: absolute;
+    bottom: -20px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.card:hover .status-label {
+    opacity: 1;
+}

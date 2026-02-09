@@ -1,0 +1,6 @@
+node_modules/
+*.log
+*.log.gz
+acme.json
+acme.json.backup*
+.env

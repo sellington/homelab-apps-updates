@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MainTainer</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+    <div id="app">
+        <header>
+            <!-- Spacer for grid layout -->
+            <div></div>
+            <h1><span class="pulse">●</span> MainTainer</h1>
+            <button onclick="checkAllNow()" class="refresh-btn">Run Checks Now</button>
+        </header>
+        <main id="container-grid">
+            <!-- Injected by JS -->
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
